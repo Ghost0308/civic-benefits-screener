@@ -9,6 +9,8 @@ import {
   QuestionIcon,
   ShieldIcon,
 } from "@/components/icons";
+import { Reveal } from "@/components/motion/Reveal";
+import { Tilt } from "@/components/motion/Tilt";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SCHEMES } from "@/lib/schemes";
@@ -260,7 +262,9 @@ export default function Home() {
             </div>
 
             <div className="animate-rise [animation-delay:120ms] lg:pl-4">
-              <HeroFile />
+              <Tilt max={8} lift={14}>
+                <HeroFile />
+              </Tilt>
             </div>
           </div>
 
@@ -300,28 +304,30 @@ export default function Home() {
             </p>
           </div>
 
-          <ol className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
-            {steps.map((step) => (
-              <li key={step.number} className="group relative bg-sheet p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-[11px] font-medium text-forest">
-                    {step.number}
-                  </span>
-                  <span className="h-px flex-1 translate-y-2 bg-line" aria-hidden="true" />
-                  <span className="size-2 rotate-45 border border-line-strong bg-paper" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.01em]">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 text-[13px] leading-[1.7] text-ink-soft">
-                  {step.body}
-                </p>
-                <p className="mt-5 border-t border-line pt-3 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-soft">
-                  {step.meta}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <Reveal delay={60} className="mt-10">
+            <ol className="grid gap-px border border-line bg-line md:grid-cols-3">
+              {steps.map((step) => (
+                <li key={step.number} className="group relative bg-sheet p-6 sm:p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-mono text-[11px] font-medium text-forest">
+                      {step.number}
+                    </span>
+                    <span className="h-px flex-1 translate-y-2 bg-line" aria-hidden="true" />
+                    <span className="size-2 rotate-45 border border-line-strong bg-paper" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.01em]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 text-[13px] leading-[1.7] text-ink-soft">
+                    {step.body}
+                  </p>
+                  <p className="mt-5 border-t border-line pt-3 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-soft">
+                    {step.meta}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </section>
 
         <section id="schemes" className="scroll-mt-24 border-y border-line bg-sheet">
@@ -353,13 +359,14 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="border border-line">
-                <div className="grid grid-cols-[2.6rem_1fr] border-b border-line bg-folder/45 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-soft sm:grid-cols-[2.6rem_1.2fr_1fr]">
-                  <span>No.</span>
-                  <span>Scheme</span>
-                  <span className="hidden sm:block">Benefit</span>
-                </div>
-                <ul className="divide-y divide-line">
+              <Reveal delay={80}>
+                <div className="border border-line">
+                  <div className="grid grid-cols-[2.6rem_1fr] border-b border-line bg-folder/45 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-soft sm:grid-cols-[2.6rem_1.2fr_1fr]">
+                    <span>No.</span>
+                    <span>Scheme</span>
+                    <span className="hidden sm:block">Benefit</span>
+                  </div>
+                  <ul className="divide-y divide-line">
                   {SCHEMES.map((scheme, index) => (
                     <li
                       key={scheme.id}
@@ -397,7 +404,8 @@ export default function Home() {
                     <ArrowRightIcon className="size-3" />
                   </Link>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
