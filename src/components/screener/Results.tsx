@@ -192,12 +192,18 @@ function SchemeRecord({
             href={scheme.officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Open the official ${scheme.name} portal`}
             className="btn btn-secondary min-h-9 px-3 py-1.5 text-[12px]"
           >
             Official portal
             <ExternalLinkIcon className="size-3" />
           </a>
+          <Link
+            href={`/schemes/${scheme.id}`}
+            className="btn btn-quiet min-h-9 px-3 py-1.5 text-[12px]"
+          >
+            Full dossier
+            <FileIcon className="size-3" />
+          </Link>
           <span className="font-mono text-[10px] text-ink-soft">
             Reviewed {scheme.lastReviewed}
           </span>

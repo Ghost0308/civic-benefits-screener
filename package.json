@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "audit": "npm audit --audit-level=high",
-    "qa:responsive": "node scripts/qa-responsive.mjs"
+    "qa:responsive": "node scripts/qa-responsive.mjs",
+    "qa": "node scripts/qa-responsive.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

@@ -243,7 +243,7 @@ describe("Screener", () => {
       within(pmKisan).getByText(/₹6,000 per year/i),
     ).toBeInTheDocument();
     expect(
-      within(pmKisan).getByRole("link", { name: /official PM-KISAN portal/i }),
+      within(pmKisan).getByRole("link", { name: /official portal/i }),
     ).toHaveAttribute("href", "https://pmkisan.gov.in/");
 
     const scholarship = screen.getByTestId("scheme-post-matric-scholarship");
