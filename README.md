@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Adhikar - Check the benefits your household may qualify for
 
-## Getting Started
+Adhikar is a private, independent benefits check for Indian households. It applies the published
+rules of seven central government benefit schemes to a short, honest questionnaire and returns a
+plain-language shortlist with what to claim, what to verify, and what to carry.
 
-First, run the development server:
+## The problem
+
+Families that qualify for government benefits often cannot tell which schemes they should
+attempt, or whether they should attempt any. Official portals are scattered, eligibility depends
+on context that a phone survey cannot resolve (land records, ration eligibility lists, SECC data,
+pension registry state), and every question an applicant has to answer sits behind a different
+website with no shared flow.
+
+A short answer cannot be enough for honest benefit decisions, so Adhikar separates three honest
+answers: **likely**, **worth checking**, and **probably not a match**. That third category is the
+product: the app refuses to fake a yes and instead tells people which edges need an official check.
+
+## Who it is for
+
+- Households that may be missing entitlements they already belong to.
+- Family members who help someone else apply (caregivers, elders, children).
+- Field coordinators who run Common Service Centre or gram panchayat sessions.
+
+## Features
+
+- Three-step assessment: about the household, household facts, work and study context.
+- Fourteen questions maximum, with "Not sure" treated as a verification flag rather than a wrong
+  answer.
+- Results grouped by status with reasons, document checklists, official portal links, and a
+  print-friendly assessment.
+- Case-file rail that keeps a live summary of what has been answered.
+- No accounts, no cookies, no analytics, no identity numbers, no persistence.
+
+## Stack
+
+- Next.js 16.4.6 (App Router, Turbopack, Cache Components, Partial Prefetching)
+- React 19.3
+- TypeScript
+- Tailwind CSS 4
+- Vitest 5, React Testing Library, V8 coverage
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The development server runs on port `4310` (port `3000` is reserved for another local tool).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality gates
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run test:coverage
+npm run audit
+npm run build
+npm run qa:responsive
+```
 
-## Learn More
+Coverage targets: 85 percent statements and lines, 80 percent branches, 85 percent functions.
 
-To learn more about Next.js, take a look at the following resources:
+## Privacy and security
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See [SECURITY.md](./SECURITY.md). The assessment never sends answers anywhere, never persists them,
+and never asks for identity numbers.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment shape
 
-## Deploy on Vercel
+Static-first: landing, methodology, and screener are static client components and are prerendered
+as static pages.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Roadmap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [docs/BACKLOG.md](./docs/BACKLOG.md).
