@@ -9,6 +9,7 @@ type SiteHeaderProps = {
 const navigation = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#schemes", label: "Schemes" },
+  { href: "/compare", label: "Compare" },
   { href: "/methodology", label: "Methodology" },
 ];
 

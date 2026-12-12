@@ -87,9 +87,13 @@ function StatusIcon({
 function SchemeRecord({
   evaluation,
   index,
+  selectedForCompare,
+  onToggleCompare,
 }: {
   evaluation: SchemeEvaluation;
   index: number;
+  selectedForCompare: boolean;
+  onToggleCompare: (id: string) => void;
 }) {
   const { scheme, status, reasons, nextStep } = evaluation;
   const meta = STATUS_META[status];
@@ -204,13 +208,24 @@ function SchemeRecord({
             Full dossier
             <FileIcon className="size-3" />
           </Link>
+          <label className="no-print ml-auto inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-medium text-ink-soft hover:text-forest">
+            <input
+              type="checkbox"
+              checked={selectedForCompare}
+              onChange={() => onToggleCompare(scheme.id)}
+              className="size-3.5 accent-forest"
+            />
+            Compare
+          </label>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[11.5px] leading-4 text-ink-soft">
+            {nextStep}
+          </p>
           <span className="font-mono text-[10px] text-ink-soft">
             Reviewed {scheme.lastReviewed}
           </span>
         </div>
-        <p className="mt-2 text-[11.5px] leading-4 text-ink-soft">
-          {nextStep}
-        </p>
       </div>
     </article>
   );
@@ -219,9 +234,13 @@ function SchemeRecord({
 function StatusSection({
   status,
   items,
+  compareIds,
+  onToggleCompare,
 }: {
   status: EligibilityStatus;
   items: SchemeEvaluation[];
+  compareIds: string[];
+  onToggleCompare: (id: string) => void;
 }) {
   if (items.length === 0) return null;
   const meta = STATUS_META[status];
@@ -234,6 +253,8 @@ function StatusSection({
           key={evaluation.scheme.id}
           evaluation={evaluation}
           index={index + 1}
+          selectedForCompare={compareIds.includes(evaluation.scheme.id)}
+          onToggleCompare={onToggleCompare}
         />
       ))}
     </div>
@@ -301,6 +322,21 @@ export function Results({ summary, onReset }: ResultsProps) {
   const resultsRef = useRef<HTMLDivElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+
+  function toggleCompare(id: string) {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((item) => item !== id);
+      if (prev.length >= 4) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  }
+
+  const defaultCompareHref = `/compare?ids=${summary.results
+    .slice(0, 3)
+    .map((r) => r.scheme.id)
+    .join(",")}`;
+  const selectedCompareHref = `/compare?ids=${compareIds.join(",")}`;
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -402,6 +438,14 @@ export function Results({ summary, onReset }: ResultsProps) {
               <PrinterIcon className="size-3.5" />
               Print or save as PDF
             </button>
+            <Link
+              href={compareIds.length >= 2 ? selectedCompareHref : defaultCompareHref}
+              className="btn btn-secondary min-h-10 px-3.5 py-2 text-[12.5px]"
+            >
+              {compareIds.length >= 2
+                ? `Compare selected (${compareIds.length})`
+                : "Compare schemes"}
+            </Link>
             {!confirmReset ? (
               <button
                 type="button"
@@ -412,6 +456,30 @@ export function Results({ summary, onReset }: ResultsProps) {
                 Start over
               </button>
             ) : null}
+          </div>
+
+          <div className="mt-5 hidden print:block">
+            <h2 className="font-display text-base font-semibold text-ink">
+              Summary checklist
+            </h2>
+            <table className="mt-2 w-full border-collapse border border-line text-left text-[11px]">
+              <thead>
+                <tr className="border-b border-line bg-folder/45">
+                  <th className="p-2 font-semibold">Scheme</th>
+                  <th className="border-l border-line p-2 font-semibold">Status</th>
+                  <th className="border-l border-line p-2 font-semibold">Official portal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {summary.results.map((item) => (
+                  <tr key={item.scheme.id}>
+                    <td className="p-2 font-medium">{item.scheme.name}</td>
+                    <td className="border-l border-line p-2">{STATUS_META[item.status].stampLabel}</td>
+                    <td className="border-l border-line p-2 font-mono text-[10px]">{item.scheme.officialUrl}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           {confirmReset ? (
@@ -458,6 +526,8 @@ export function Results({ summary, onReset }: ResultsProps) {
             items={summary.results.filter(
               (evaluation) => evaluation.status === status,
             )}
+            compareIds={compareIds}
+            onToggleCompare={toggleCompare}
           />
         ))}
       </div>

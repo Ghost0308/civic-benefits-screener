@@ -6,6 +6,8 @@ All notable changes to Adhikar are documented here.
 
 ### Added
 
+- Side-by-side scheme comparison page at `/compare` with presets, shared-document summary, print view, and result-card selection checkboxes (`Compare selected`).
+- Print-only summary checklist table at the top of assessment results.
 - Live "On file" case-file summary in a sticky side rail on the desktop eligibility check.
 - Side rail now owns the section navigation actions (`Continue`, `Back`) and carries the privacy
   note, replacing the overlapping sticky action bar that covered the first household question.

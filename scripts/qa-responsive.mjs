@@ -17,6 +17,7 @@ const viewports = [
 const pageRoutes = [
   { name: "landing", path: "/" },
   { name: "screener", path: "/screener" },
+  { name: "compare", path: "/compare" },
   { name: "methodology", path: "/methodology" },
   { name: "missing", path: "/this-page-does-not-exist" },
 ];

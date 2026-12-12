@@ -45,4 +45,6 @@
 - Security headers, CSP, privacy and security tests, SECURITY.md, `.env.example`.
 - Browser QA automation: `npm run qa:responsive`.
 - Static scheme dossier pages at `/schemes/[id]` with full dossier actions in results.
+- Side-by-side scheme comparison at `/compare` with result-card selection and shared-document checklist.
+- Print summary checklist table on assessment results.
 - Runbook at `docs/STEPS.md`.

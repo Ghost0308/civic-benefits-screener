@@ -416,4 +416,25 @@ describe("Screener", () => {
     ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
   });
+
+  it("lets the user select schemes on results to build a compare link", async () => {
+    const user = userEvent.setup();
+    render(<Screener />);
+
+    await completeHappyPath(user);
+
+    const pmKisanCard = screen.getByTestId("scheme-pm-kisan");
+    const ujjwalaCard = screen.getByTestId("scheme-ujjwala");
+
+    await user.click(within(pmKisanCard).getByLabelText("Compare"));
+    await user.click(within(ujjwalaCard).getByLabelText("Compare"));
+
+    const compareLink = screen.getByRole("link", {
+      name: /Compare selected \(2\)/,
+    });
+    expect(compareLink).toHaveAttribute(
+      "href",
+      "/compare?ids=pm-kisan,ujjwala",
+    );
+  });
 });

@@ -124,15 +124,23 @@ export default async function SchemeDossierPage({
                 </>
               ) : null}
 
-              <a
-                href={scheme.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary mt-8"
-              >
-                Open the official source
-                <ExternalLinkIcon className="size-4" />
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={scheme.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  Open the official source
+                  <ExternalLinkIcon className="size-4" />
+                </a>
+                <Link
+                  href={`/compare?ids=${scheme.id},pm-jay`}
+                  className="btn btn-quiet"
+                >
+                  Compare with other schemes
+                </Link>
+              </div>
             </div>
           </article>
 
