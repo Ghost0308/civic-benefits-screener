@@ -12,6 +12,16 @@ updates:
         dependency-type: "production"
       dev:
         dependency-type: "development"
+    ignore:
+      # typescript-eslint (through eslint-config-next) refuses to load on TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # eslint-config-next's import plugin only accepts ESLint up to 9 as a peer.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      # CI runs on Node 22 and 24, so newer Node types would let in APIs those don't have.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
