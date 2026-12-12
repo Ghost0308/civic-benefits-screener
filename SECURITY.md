@@ -46,8 +46,14 @@ automated axe/privacy scans. Moving to nonce-based CSP is on the backlog for a f
 
 ## Reporting a vulnerability
 
-Please open a private security advisory on the GitHub repository once it is public, or contact the
-repository owner directly. Do not open public issues for security findings.
+Please don't open a public issue for a security problem. Once the repository is public, report it
+privately through GitHub instead:
+
+https://github.com/Ghost0308/civic-benefits-screener/security/advisories/new
+
+That's the same as opening the **Security** tab and clicking **Report a vulnerability**. Only you
+and the maintainer can see the report. I'll reply within 7 days, and if the report checks out I'll
+aim to ship a fix within 90 days, usually much sooner, and credit you if you'd like that.
 
 ## Verification commands
 
