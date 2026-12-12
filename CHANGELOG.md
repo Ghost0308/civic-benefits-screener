@@ -24,6 +24,12 @@ All notable changes to Adhikar are documented here.
 
 ### Security
 
+- CI pins every action to a commit SHA, runs with read-only permissions, installs with
+  `--ignore-scripts`, enforces the coverage thresholds, and tests on Node 22 and 24.
+- Added gitleaks secret scanning, zizmor workflow checks, `npm audit` plus signature checks,
+  Dependabot with a 7 day cooldown, and CodeQL and Scorecard jobs that start once the repo is public.
+- Fixed a low-severity `minimatch` advisory through the lockfile.
+- Added an MIT license and a direct private reporting link in `SECURITY.md`.
 - Added content security policy, frame protection, nosniff, referrer policy, permissions
   policy, and HSTS headers through `next.config.ts`.
 - Documented the threat model and data minimisation posture.
