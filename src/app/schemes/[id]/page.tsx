@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ExternalLinkIcon, FileIcon } from "@/components/icons";
+import { ExternalLinkIcon } from "@/components/icons";
 import { SCHEMES, getScheme } from "@/lib/schemes";
 
 export function generateStaticParams() {
@@ -51,11 +51,7 @@ export default async function SchemeDossierPage({
           </Link>
 
           <header className="mt-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
-              <FileIcon className="mr-1 size-3.5" />
-              Scheme dossier
-            </p>
-            <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-forest">
+            <p className="text-[14px] font-semibold text-forest">
               {scheme.category}
             </p>
             <h1 className="mt-2 max-w-[16ch] font-display text-3xl font-semibold leading-[0.98] tracking-[-0.02em] text-ink sm:text-4xl">
