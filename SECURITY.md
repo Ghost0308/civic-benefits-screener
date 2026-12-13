@@ -46,8 +46,7 @@ automated axe/privacy scans. Moving to nonce-based CSP is on the backlog for a f
 
 ## Reporting a vulnerability
 
-Please don't open a public issue for a security problem. Once the repository is public, report it
-privately through GitHub instead:
+Please don't open a public issue for a security problem. Report it privately through GitHub instead:
 
 https://github.com/Ghost0308/civic-benefits-screener/security/advisories/new
 
