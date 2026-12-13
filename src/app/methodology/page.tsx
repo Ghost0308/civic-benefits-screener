@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon, ExternalLinkIcon, FileIcon, LockIcon } from "@/components/icons";
+import { ArrowRightIcon, ExternalLinkIcon, LockIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SCHEMES } from "@/lib/schemes";
@@ -79,19 +79,10 @@ export default function MethodologyPage() {
       <main id="main" className="flex-1">
         <div className="border-b border-line bg-folder/35">
           <div className="mx-auto max-w-5xl px-4 pb-10 pt-10 sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
-                <FileIcon className="size-3.5" />
-                Method note · 2026.11
-              </p>
-              <p className="font-mono text-[10px] text-ink-soft">
-                Adhikar / public record
-              </p>
-            </div>
-            <h1 className="mt-5 max-w-[22ch] font-display text-4xl font-semibold leading-[0.98] tracking-[-0.025em] sm:text-[3.4rem]">
+            <h1 className="max-w-[22ch] font-display text-4xl font-semibold leading-[0.98] tracking-[-0.025em] sm:text-[3.4rem]">
               How Adhikar decides what to show you.
             </h1>
-            <p className="mt-5 max-w-2xl text-[14.5px] leading-[1.75] text-ink-soft">
+            <p className="mt-5 max-w-2xl text-[16.5px] leading-[1.7] text-ink-soft">
               This page is the working method behind the check: the questions,
               the rule logic, the status definitions, the official sources, and
               the places where a short questionnaire cannot give a final answer.

@@ -105,10 +105,7 @@ function SchemeRecord({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft">
-            Record {String(index).padStart(2, "0")}
-          </p>
-          <p className="mt-1.5 text-[11.5px] font-semibold text-forest">
+          <p className="text-[16px] font-semibold text-forest">
             {scheme.category}
           </p>
           <h3 className="mt-1 font-display text-[1.45rem] font-semibold leading-[1.15] tracking-[-0.01em]">
@@ -123,22 +120,22 @@ function SchemeRecord({
         </span>
       </div>
 
-      <p className="mt-3 text-[13.5px] font-semibold leading-5 text-ink">
+      <p className="mt-3 text-[16px] font-semibold leading-6 text-ink">
         {scheme.benefit}
       </p>
-      <p className="mt-2 text-[12.5px] leading-5 text-ink-soft">
+      <p className="mt-2 text-[15px] leading-6 text-ink-soft">
         {scheme.summary}
       </p>
 
       <div className="mt-4 border-t border-line pt-3.5">
-        <h4 className="font-sans text-[11.5px] font-semibold text-ink">
+        <h4 className="font-sans text-[13.5px] font-semibold text-ink">
           {status === "unlikely" ? "Why it does not match" : "Why this result"}
         </h4>
         <ul className="mt-2 space-y-1.5">
           {reasons.map((reason) => (
             <li
               key={reason}
-              className="flex items-start gap-2 text-[12.5px] leading-5 text-ink-soft"
+              className="flex items-start gap-2 text-[15px] leading-6 text-ink-soft"
             >
               <StatusIcon
                 status={status}
@@ -151,7 +148,7 @@ function SchemeRecord({
       </div>
 
       <details className="group mt-4 border-t border-line pt-3.5">
-        <summary className="flex cursor-pointer items-center justify-between gap-3 text-[12px] font-semibold text-ink">
+        <summary className="flex cursor-pointer items-center justify-between gap-3 text-[14px] font-semibold text-ink">
           <span>Documents to keep ready</span>
           <ChevronDownIcon className="size-4 shrink-0 text-ink-soft transition-transform group-open:rotate-180" />
         </summary>
@@ -159,7 +156,7 @@ function SchemeRecord({
           {scheme.documents.map((document) => (
             <li
               key={document}
-              className="flex items-start gap-2 text-[12.5px] leading-5 text-ink-soft"
+              className="flex items-start gap-2 text-[15px] leading-6 text-ink-soft"
             >
               <span
                 aria-hidden="true"
@@ -173,7 +170,7 @@ function SchemeRecord({
 
       {scheme.notes && scheme.notes.length > 0 ? (
         <details className="group mt-3 border-t border-line pt-3.5">
-          <summary className="flex cursor-pointer items-center justify-between gap-3 text-[12px] font-semibold text-ink">
+          <summary className="flex cursor-pointer items-center justify-between gap-3 text-[14px] font-semibold text-ink">
             <span>Good to know</span>
             <ChevronDownIcon className="size-4 shrink-0 text-ink-soft transition-transform group-open:rotate-180" />
           </summary>
@@ -181,7 +178,7 @@ function SchemeRecord({
             {scheme.notes.map((note) => (
               <li
                 key={note}
-                className="text-[12.5px] leading-5 text-ink-soft"
+                className="text-[15px] leading-6 text-ink-soft"
               >
                 {note}
               </li>
@@ -196,19 +193,19 @@ function SchemeRecord({
             href={scheme.officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary min-h-9 px-3 py-1.5 text-[12px]"
+            className="btn btn-secondary min-h-9 px-3 py-1.5 text-[14px]"
           >
             Official portal
             <ExternalLinkIcon className="size-3" />
           </a>
           <Link
             href={`/schemes/${scheme.id}`}
-            className="btn btn-quiet min-h-9 px-3 py-1.5 text-[12px]"
+            className="btn btn-quiet min-h-9 px-3 py-1.5 text-[14px]"
           >
             Full dossier
             <FileIcon className="size-3" />
           </Link>
-          <label className="no-print ml-auto inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-medium text-ink-soft hover:text-forest">
+          <label className="no-print ml-auto inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-medium text-ink-soft hover:text-forest">
             <input
               type="checkbox"
               checked={selectedForCompare}
@@ -219,10 +216,10 @@ function SchemeRecord({
           </label>
         </div>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11.5px] leading-4 text-ink-soft">
+          <p className="text-[13.5px] leading-5 text-ink-soft">
             {nextStep}
           </p>
-          <span className="font-mono text-[10px] text-ink-soft">
+          <span className="font-mono text-[12px] text-ink-soft">
             Reviewed {scheme.lastReviewed}
           </span>
         </div>
@@ -271,11 +268,11 @@ function StatusSection({
             <h2 className="flex flex-wrap items-center gap-2 font-display text-xl font-semibold sm:text-2xl">
               <CloseIcon className="size-4 text-stamp" aria-hidden="true" />
               {meta.heading}
-              <span className="rounded-full border border-line bg-paper px-2 py-0.5 font-sans text-[11px] font-medium text-ink-soft">
+              <span className="rounded-full border border-line bg-paper px-2 py-0.5 font-sans text-[13px] font-medium text-ink-soft">
                 {items.length}
               </span>
             </h2>
-            <p className="mt-1 max-w-2xl text-[12.5px] leading-5 text-ink-soft">
+            <p className="mt-1 max-w-2xl text-[15px] leading-6 text-ink-soft">
               {meta.blurb}
             </p>
           </div>
@@ -299,11 +296,11 @@ function StatusSection({
         >
           <StatusIcon status={status} className="size-4" />
           {meta.heading}
-          <span className="rounded-full border border-line bg-paper px-2 py-0.5 font-sans text-[11px] font-medium text-ink-soft">
+          <span className="rounded-full border border-line bg-paper px-2 py-0.5 font-sans text-[13px] font-medium text-ink-soft">
             {items.length}
           </span>
         </h2>
-        <p className="mt-1 max-w-2xl text-[12.5px] leading-5 text-ink-soft">
+        <p className="mt-1 max-w-2xl text-[15px] leading-6 text-ink-soft">
           {meta.blurb}
         </p>
       </div>
@@ -369,11 +366,11 @@ export function Results({ summary, onReset }: ResultsProps) {
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="link-underline text-[12.5px] font-medium text-ink-soft hover:text-forest"
+          className="link-underline text-[15px] font-medium text-ink-soft hover:text-forest"
         >
           Back to home
         </Link>
-        <span className="inline-flex items-center gap-1.5 text-[11.5px] text-ink-soft">
+        <span className="inline-flex items-center gap-1.5 text-[13.5px] text-ink-soft">
           <LockIcon className="size-3.5 text-forest" />
           Nothing saved
         </span>
@@ -381,11 +378,11 @@ export function Results({ summary, onReset }: ResultsProps) {
 
       <section className="sheet">
         <div className="flex items-center justify-between gap-3 border-b border-line bg-folder/45 px-5 py-2.5 sm:px-8">
-          <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-ink-soft">
+          <span className="inline-flex items-center gap-2 font-mono text-[12px] text-ink-soft">
             <FileIcon className="size-3.5" />
             Eligibility file
           </span>
-          <span className="font-mono text-[10.5px] text-ink-soft">
+          <span className="font-mono text-[12px] text-ink-soft">
             {summary.results.length} schemes checked
           </span>
         </div>
@@ -411,7 +408,7 @@ export function Results({ summary, onReset }: ResultsProps) {
                   key={status}
                   className={`border-t-4 bg-sheet p-4 ${meta.topRule}`}
                 >
-                  <dt className="flex items-center gap-2 text-[11.5px] font-medium text-ink-soft">
+                  <dt className="flex items-center gap-2 text-[13.5px] font-medium text-ink-soft">
                     <StatusIcon status={status} className="size-3.5" />
                     {meta.countLabel}
                   </dt>
@@ -423,7 +420,7 @@ export function Results({ summary, onReset }: ResultsProps) {
             })}
           </dl>
 
-          <p className="mt-5 border-l-2 border-forest pl-3 text-[12.5px] leading-5 text-ink-soft">
+          <p className="mt-5 border-l-2 border-forest pl-3 text-[15px] leading-6 text-ink-soft">
             {noLikelyMatches
               ? "No scheme is a likely match from these answers. Start with the ones worth checking, and confirm each detail on the official portal."
               : "Start with the likely matches. Anything marked for review needs one more check before you apply."}
@@ -433,14 +430,14 @@ export function Results({ summary, onReset }: ResultsProps) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="btn btn-secondary min-h-10 px-3.5 py-2 text-[12.5px]"
+              className="btn btn-secondary min-h-10 px-3.5 py-2 text-[15px]"
             >
               <PrinterIcon className="size-3.5" />
               Print or save as PDF
             </button>
             <Link
               href={compareIds.length >= 2 ? selectedCompareHref : defaultCompareHref}
-              className="btn btn-secondary min-h-10 px-3.5 py-2 text-[12.5px]"
+              className="btn btn-secondary min-h-10 px-3.5 py-2 text-[15px]"
             >
               {compareIds.length >= 2
                 ? `Compare selected (${compareIds.length})`
@@ -450,7 +447,7 @@ export function Results({ summary, onReset }: ResultsProps) {
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="btn btn-quiet min-h-10 px-3 py-2 text-[12.5px]"
+                className="btn btn-quiet min-h-10 px-3 py-2 text-[15px]"
               >
                 <RotateIcon className="size-3.5" />
                 Start over
@@ -462,7 +459,7 @@ export function Results({ summary, onReset }: ResultsProps) {
             <h2 className="font-display text-base font-semibold text-ink">
               Summary checklist
             </h2>
-            <table className="mt-2 w-full border-collapse border border-line text-left text-[11px]">
+            <table className="mt-2 w-full border-collapse border border-line text-left text-[13px]">
               <thead>
                 <tr className="border-b border-line bg-folder/45">
                   <th className="p-2 font-semibold">Scheme</th>
@@ -475,7 +472,7 @@ export function Results({ summary, onReset }: ResultsProps) {
                   <tr key={item.scheme.id}>
                     <td className="p-2 font-medium">{item.scheme.name}</td>
                     <td className="border-l border-line p-2">{STATUS_META[item.status].stampLabel}</td>
-                    <td className="border-l border-line p-2 font-mono text-[10px]">{item.scheme.officialUrl}</td>
+                    <td className="border-l border-line p-2 font-mono text-[12px]">{item.scheme.officialUrl}</td>
                   </tr>
                 ))}
               </tbody>
@@ -487,7 +484,7 @@ export function Results({ summary, onReset }: ResultsProps) {
               className="no-print mt-3 border-l-2 border-stamp bg-stamp-soft/55 p-3.5"
               aria-live="polite"
             >
-              <p className="text-[12px] leading-5 text-ink">
+              <p className="text-[14px] leading-5 text-ink">
                 This clears all answers and starts a new check.
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -495,14 +492,14 @@ export function Results({ summary, onReset }: ResultsProps) {
                   ref={confirmRef}
                   type="button"
                   onClick={onReset}
-                  className="btn btn-danger min-h-9 px-3 py-1.5 text-[12px]"
+                  className="btn btn-danger min-h-9 px-3 py-1.5 text-[14px]"
                 >
                   Yes, start over
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="btn btn-quiet min-h-9 px-3 py-1.5 text-[12px]"
+                  className="btn btn-quiet min-h-9 px-3 py-1.5 text-[14px]"
                 >
                   Keep my answers
                 </button>
@@ -510,7 +507,7 @@ export function Results({ summary, onReset }: ResultsProps) {
             </div>
           ) : null}
 
-          <p className="mt-5 border-t border-line pt-4 text-[11.5px] leading-5 text-ink-soft">
+          <p className="mt-5 border-t border-line pt-4 text-[13.5px] leading-5 text-ink-soft">
             Adhikar is an information tool. It is not affiliated with any
             government portal and does not make official eligibility decisions.
             Rules and amounts can change. Confirm before applying.
@@ -533,7 +530,7 @@ export function Results({ summary, onReset }: ResultsProps) {
       </div>
 
       <div className="no-print mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-        <p className="max-w-lg text-[11.5px] leading-5 text-ink-soft">
+        <p className="max-w-lg text-[13.5px] leading-5 text-ink-soft">
           Want to understand how these results were calculated? Read the{" "}
           <Link href="/methodology" className="link-underline font-medium">
             methodology and sources
@@ -543,7 +540,7 @@ export function Results({ summary, onReset }: ResultsProps) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="btn btn-secondary min-h-10 px-3.5 py-2 text-[12.5px]"
+          className="btn btn-secondary min-h-10 px-3.5 py-2 text-[15px]"
         >
           <PrinterIcon className="size-3.5" />
           Print this assessment

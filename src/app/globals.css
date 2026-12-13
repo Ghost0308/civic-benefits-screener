@@ -358,66 +358,6 @@
   }
 }
 
-/* ---------- 3D tilt ----------
-   The wrapper only carries perspective; the child does the rotating, so a
-   static render (no JS, coarse pointer, reduced motion) stays perfectly flat. */
-.tilt {
-  perspective: 1100px;
-  perspective-origin: 50% 50%;
-}
-
-.tilt-inner {
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
-    translateZ(var(--tilt-z, 0px));
-  transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: transform;
-}
-
-.tilt:hover .tilt-inner {
-  transition-duration: 0.14s;
-}
-
-/* Floating parallax layers inside a tilted element. */
-.depth-1 {
-  transform: translateZ(26px);
-}
-.depth-2 {
-  transform: translateZ(48px);
-}
-
-/* ---------- Scroll reveal ----------
-   Base state is fully visible. `.is-armed` is added only after hydration, so
-   content is never stranded hidden if the script does not run. */
-.reveal.is-armed {
-  opacity: 0;
-  transform: translateY(var(--reveal-distance, 18px));
-}
-
-.reveal.is-armed.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
-}
-
-/* Stagger helper for lists that reveal as one block. */
-.reveal-stagger > * {
-  transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 70ms);
-}
-
-/* ---------- Paper grain ---------- */
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.4;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
-}
-
 /* Slow rotating seal used on the hero file. */
 .seal-spin {
   animation: seal-turn 26s linear infinite;

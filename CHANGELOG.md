@@ -4,6 +4,13 @@ All notable changes to Adhikar are documented here.
 
 ## Unreleased
 
+### Changed
+
+- Bigger text where people actually read. Body copy on the home page, the results and the scheme pages was 12.5 to 13.5px, which is small for the people Adhikar is for on a phone. It's now 15 to 17px.
+- Every section on the home page shows straight away. They used to fade in as you scrolled, so anything that didn't scroll (print, a quick skim, a slow phone) could see blank space, and the hero file no longer tilts under the mouse.
+- Took out the small capital labels above each heading, the 01, 02, 03 numbers on things that aren't steps (the privacy points, the FAQ, the scheme list and each result card), and the dot-separated taglines. The three steps of the check keep their numbers.
+- Scheme names on the home page link to their pages.
+
 ### Added
 
 - Side-by-side scheme comparison page at `/compare` with presets, shared-document summary, print view, and result-card selection checkboxes (`Compare selected`).

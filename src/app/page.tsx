@@ -7,10 +7,7 @@ import {
   FileIcon,
   LockIcon,
   QuestionIcon,
-  ShieldIcon,
 } from "@/components/icons";
-import { Reveal } from "@/components/motion/Reveal";
-import { Tilt } from "@/components/motion/Tilt";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SCHEMES } from "@/lib/schemes";
@@ -201,75 +198,54 @@ export default function Home() {
 
           <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10 lg:px-8 lg:pb-24 lg:pt-20">
             <div className="animate-rise">
-              <p className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
-                <span className="h-px w-8 bg-line-strong" />
-                Public benefits · Central schemes · 2026
-              </p>
-
-              <h1 className="mt-5 max-w-[13ch] font-display text-[2.8rem] font-semibold leading-[0.99] tracking-[-0.025em] text-ink sm:text-[3.6rem] lg:text-[4.15rem]">
+              <h1 className="max-w-[13ch] font-display text-[2.8rem] font-semibold leading-[0.99] tracking-[-0.025em] text-ink sm:text-[3.6rem] lg:text-[4.15rem]">
                 Seven schemes.
                 <br />
-                <span className="text-forest">One honest check.</span>
+                One honest check.
               </h1>
 
-              <p className="mt-6 max-w-[34rem] text-[15.5px] leading-[1.72] text-ink-soft sm:text-base">
-                Adhikar reads the published rules of seven central benefit
-                schemes against a few details about your household, then hands
-                you a plain-language shortlist: what to claim, what to verify,
-                and what to carry.
+              <p className="mt-6 max-w-[34rem] text-[17px] leading-[1.65] text-ink-soft sm:text-lg">
+                Adhikar reads the published rules of seven central government
+                benefit schemes against a few details about your household,
+                then hands you a plain-language shortlist: what to claim, what
+                to verify, and what to carry.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/screener"
-                  className="btn btn-primary min-h-12 px-5 py-3 text-[14px]"
+                  className="btn btn-primary min-h-12 px-5 py-3 text-[15px]"
                 >
                   Start the benefits check
                   <ArrowRightIcon className="size-4" />
                 </Link>
                 <Link
                   href="#schemes"
-                  className="btn btn-secondary min-h-12 px-4 py-3 text-[13.5px]"
+                  className="btn btn-secondary min-h-12 px-4 py-3 text-[15px]"
                 >
                   See the seven schemes
                 </Link>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11.5px] text-ink-soft">
-                <span className="inline-flex items-center gap-1.5">
-                  <LockIcon className="size-3.5 text-forest" />
-                  No login
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldIcon className="size-3.5 text-forest" />
-                  No identity numbers
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckIcon className="size-3.5 text-forest" />
-                  Answers stay in this tab
-                </span>
-              </div>
+              <p className="mt-7 flex max-w-[34rem] items-start gap-2 text-[15px] leading-6 text-ink-soft">
+                <LockIcon className="mt-1 size-4 shrink-0 text-forest" />
+                No login and no identity numbers. Your answers stay in this
+                browser tab.
+              </p>
 
-              <div className="mt-8 flex items-center gap-3 border-t border-line pt-4">
-                <span className="font-mono text-[10px] text-ink-soft">
-                  MEANT FOR
-                </span>
-                <p className="text-[12px] leading-5 text-ink-soft">
-                  Households, farm workers, students, caregivers and anyone
-                  helping someone apply.
-                </p>
-              </div>
+              <p className="mt-8 max-w-[34rem] border-t border-line pt-4 text-[15px] leading-6 text-ink-soft">
+                Made for households, farm workers, students, caregivers and
+                anyone helping someone apply.
+              </p>
             </div>
 
             <div className="animate-rise [animation-delay:120ms] lg:pl-4">
-              <Tilt max={8} lift={14}>
-                <HeroFile />
-              </Tilt>
+              <HeroFile />
             </div>
           </div>
 
           <div className="border-t border-line bg-folder/35">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-soft sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3.5 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-soft sm:px-6 lg:px-8">
               <span className="text-forest">Covers</span>
               {SCHEMES.map((scheme, index) => (
                 <span key={scheme.id} className="inline-flex items-center gap-6">
@@ -291,21 +267,17 @@ export default function Home() {
         >
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
-                How the check works
-              </p>
-              <h2 className="mt-3 max-w-[20ch] font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.55rem]">
+              <h2 className="max-w-[20ch] font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.55rem]">
                 A short file, not a form marathon.
               </h2>
             </div>
-            <p className="max-w-sm text-[13px] leading-6 text-ink-soft">
+            <p className="max-w-sm text-[16px] leading-7 text-ink-soft">
               Three sections, fourteen questions, no document uploads. The
-              assessment is generated the moment you finish.
+              assessment is ready the moment you finish.
             </p>
           </div>
 
-          <Reveal delay={60} className="mt-10">
-            <ol className="grid gap-px border border-line bg-line md:grid-cols-3">
+          <ol className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
               {steps.map((step) => (
                 <li key={step.number} className="group relative bg-sheet p-6 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
@@ -318,94 +290,89 @@ export default function Home() {
                   <h3 className="mt-5 font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.01em]">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-[13px] leading-[1.7] text-ink-soft">
+                  <p className="mt-2.5 text-[15.5px] leading-[1.65] text-ink-soft">
                     {step.body}
                   </p>
-                  <p className="mt-5 border-t border-line pt-3 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-soft">
+                  <p className="mt-5 border-t border-line pt-3 text-[14px] font-medium text-forest">
                     {step.meta}
                   </p>
                 </li>
               ))}
-            </ol>
-          </Reveal>
+          </ol>
         </section>
 
         <section id="schemes" className="scroll-mt-24 border-y border-line bg-sheet">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
               <div className="lg:sticky lg:top-28 lg:self-start">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
-                  The scheme index
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.55rem]">
+                <h2 className="font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.55rem]">
                   Seven doors into the same system.
                 </h2>
-                <p className="mt-4 max-w-md text-[13.5px] leading-6 text-ink-soft">
+                <p className="mt-4 max-w-md text-[16px] leading-7 text-ink-soft">
                   Each scheme has its own department, portal and paperwork. The
                   check tells you which doors are worth knocking on first.
                 </p>
                 <div className="mt-6 border-l-2 border-forest pl-4">
-                  <p className="text-[12.5px] leading-5 text-ink-soft">
+                  <p className="text-[15px] leading-6 text-ink-soft">
                     Amounts and ceilings below are the published central figures
                     for this release. State additions may apply.
                   </p>
                 </div>
                 <Link
                   href="/methodology"
-                  className="link-underline mt-6 inline-flex items-center gap-2 text-[12.5px] font-medium text-forest"
+                  className="link-underline mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-forest"
                 >
                   Read the methodology and sources
                   <ArrowRightIcon className="size-3.5" />
                 </Link>
               </div>
 
-              <Reveal delay={80}>
+              <div>
                 <div className="border border-line">
-                  <div className="grid grid-cols-[2.6rem_1fr] border-b border-line bg-folder/45 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-soft sm:grid-cols-[2.6rem_1.2fr_1fr]">
-                    <span>No.</span>
+                  <div className="grid grid-cols-1 border-b border-line bg-folder/45 px-4 py-2 text-[13px] font-semibold text-ink-soft sm:grid-cols-[1.2fr_1fr] sm:gap-x-4">
                     <span>Scheme</span>
                     <span className="hidden sm:block">Benefit</span>
                   </div>
                   <ul className="divide-y divide-line">
-                  {SCHEMES.map((scheme, index) => (
+                  {SCHEMES.map((scheme) => (
                     <li
                       key={scheme.id}
-                      className="group grid grid-cols-[2.6rem_1fr] items-start gap-x-2 gap-y-1 px-3 py-4 transition-colors hover:bg-mint/35 sm:grid-cols-[2.6rem_1.2fr_1fr]"
+                      className="grid grid-cols-1 items-start gap-x-4 gap-y-1 px-4 py-4 sm:grid-cols-[1.2fr_1fr]"
                     >
-                      <span className="pt-0.5 font-mono text-[10px] text-ink-soft">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
                       <div>
-                        <p className="text-[13.5px] font-semibold leading-5 text-ink">
+                        <Link
+                          href={`/schemes/${scheme.id}`}
+                          className="text-[16px] font-semibold leading-6 text-ink underline-offset-4 hover:underline"
+                        >
                           {scheme.name}
-                        </p>
-                        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.06em] text-forest">
+                        </Link>
+                        <p className="mt-0.5 text-[13px] font-medium text-forest">
                           {scheme.category}
                         </p>
-                        <p className="mt-1.5 text-[11.5px] leading-5 text-ink-soft sm:hidden">
+                        <p className="mt-1.5 text-[14.5px] leading-6 text-ink-soft sm:hidden">
                           {scheme.benefit}
                         </p>
                       </div>
-                      <p className="hidden text-[11.5px] leading-5 text-ink-soft sm:block">
+                      <p className="hidden text-[14.5px] leading-6 text-ink-soft sm:block">
                         {scheme.benefit}
                       </p>
                     </li>
                   ))}
                 </ul>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-folder/45 px-3 py-3">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.08em] text-ink-soft">
-                    {total} central schemes · reviewed November 2026
+                  <p className="text-[13.5px] text-ink-soft">
+                    {total} central schemes, reviewed November 2026
                   </p>
                   <Link
                     href="/screener"
-                    className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-forest hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-forest hover:underline"
                   >
                     Check my household
-                    <ArrowRightIcon className="size-3" />
+                    <ArrowRightIcon className="size-3.5" />
                   </Link>
                 </div>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
         </section>
@@ -413,13 +380,10 @@ export default function Home() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-[0.9fr_1.1fr]">
             <div className="bg-forest-deep p-7 text-paper sm:p-10">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/55">
-                Privacy by construction
-              </p>
-              <h2 className="mt-3 max-w-[16ch] font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.35rem]">
+              <h2 className="max-w-[16ch] font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.35rem]">
                 Your file never leaves the browser.
               </h2>
-              <p className="mt-4 max-w-md text-[13.5px] leading-6 text-paper/72">
+              <p className="mt-4 max-w-md text-[16px] leading-7 text-paper/80">
                 This is not a policy buried in a settings page. The app has no
                 database, no login and no analytics. There is nowhere for your
                 answers to go.
@@ -429,26 +393,21 @@ export default function Home() {
                 <span className="stamp rotate-[-2deg] border-paper/70 bg-transparent px-2.5 py-1 text-[9px] text-paper">
                   Retention: 0 seconds
                 </span>
-                <p className="font-mono text-[9px] leading-4 text-paper/70">
-                  Refresh the page.
-                  <br />
-                  The file is gone.
+                <p className="text-[14px] leading-5 text-paper/80">
+                  Refresh the page and the file is gone.
                 </p>
               </div>
             </div>
 
             <ul className="divide-y divide-line bg-sheet">
-              {promises.map((promise, index) => (
-                <li key={promise.title} className="flex gap-5 p-6 sm:p-8">
-                  <span className="font-mono text-[10px] text-ink-soft">
-                    0{index + 1}
-                  </span>
+              {promises.map((promise) => (
+                <li key={promise.title} className="flex gap-4 p-6 sm:p-8">
+                  <CheckIcon className="mt-1 size-4 shrink-0 text-forest" />
                   <div>
-                    <h3 className="flex items-center gap-2 font-sans text-[13.5px] font-semibold text-ink">
-                      <CheckIcon className="size-3.5 text-forest" />
+                    <h3 className="font-sans text-[16px] font-semibold text-ink">
                       {promise.title}
                     </h3>
-                    <p className="mt-1.5 text-[12.5px] leading-[1.7] text-ink-soft">
+                    <p className="mt-1.5 text-[15px] leading-[1.65] text-ink-soft">
                       {promise.body}
                     </p>
                   </div>
@@ -461,15 +420,12 @@ export default function Home() {
         <section className="border-y border-line bg-sheet">
           <div className="mx-auto grid max-w-6xl gap-9 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
-                Straight answers
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.55rem]">
+              <h2 className="font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[2.55rem]">
                 Questions worth asking before you trust a shortlist.
               </h2>
               <div className="mt-6 flex items-start gap-3 border-l-2 border-ochre pl-4">
                 <QuestionIcon className="mt-0.5 size-4 shrink-0 text-ochre" />
-                <p className="text-[12.5px] leading-5 text-ink-soft">
+                <p className="text-[15px] leading-6 text-ink-soft">
                   If a result matters to your household, confirm it at the source
                   before spending money or travelling.
                 </p>
@@ -480,15 +436,12 @@ export default function Home() {
               {faqs.map((faq, index) => (
                 <details key={faq.question} className="group" open={index === 0}>
                   <summary className="flex cursor-pointer items-start justify-between gap-5 py-4.5">
-                    <span className="flex gap-3 text-[13.5px] font-semibold leading-6 text-ink">
-                      <span className="font-mono text-[10px] font-normal leading-6 text-ink-soft">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                    <span className="text-[16px] font-semibold leading-6 text-ink">
                       {faq.question}
                     </span>
                     <ChevronDownIcon className="mt-1 size-4 shrink-0 text-ink-soft transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="pb-5 pl-7 pr-8 text-[12.5px] leading-[1.75] text-ink-soft">
+                  <p className="pb-5 pr-8 text-[15px] leading-[1.7] text-ink-soft">
                     {faq.answer}
                   </p>
                 </details>
@@ -506,26 +459,23 @@ export default function Home() {
               ₹
             </div>
             <div className="relative max-w-2xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
-                The next step is the useful one
-              </p>
-              <h2 className="mt-3 max-w-[18ch] font-display text-4xl font-semibold leading-[0.98] tracking-[-0.025em] sm:text-[3.35rem]">
+              <h2 className="max-w-[18ch] font-display text-4xl font-semibold leading-[0.98] tracking-[-0.025em] sm:text-[3.35rem]">
                 Know what you can claim.
               </h2>
-              <p className="mt-4 max-w-lg text-[14px] leading-6 text-ink-soft">
+              <p className="mt-4 max-w-lg text-[17px] leading-7 text-ink-soft">
                 Three minutes now, a clearer conversation at the office later.
                 No sign-up, no sales pitch, no data trail.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/screener"
-                  className="btn btn-primary min-h-12 px-5 py-3 text-[14px]"
+                  className="btn btn-primary min-h-12 px-5 py-3 text-[15px]"
                 >
                   Open my benefits file
                   <ArrowRightIcon className="size-4" />
                 </Link>
-                <span className="font-mono text-[10px] text-ink-soft">
-                  14 questions · 7 schemes · 0 accounts
+                <span className="text-[14px] text-ink-soft">
+                  Fourteen questions, about three minutes.
                 </span>
               </div>
             </div>
@@ -533,7 +483,7 @@ export default function Home() {
               aria-hidden="true"
               className="absolute bottom-5 right-6 hidden rotate-[-4deg] border-2 border-stamp/70 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-stamp sm:block"
             >
-              Free · Independent · Private
+              Free and independent
             </div>
           </div>
         </section>

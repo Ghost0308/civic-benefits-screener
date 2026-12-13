@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SchemeComparison } from "@/components/compare/SchemeComparison";
-import { ArrowRightIcon, FileIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Compare schemes",
@@ -38,14 +38,10 @@ export default function ComparePage() {
           </div>
 
           <header className="mb-8">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
-              <FileIcon className="size-3.5" />
-              Side-by-side reference
-            </p>
-            <h1 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-4xl">
+            <h1 className="font-display text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-4xl">
               Compare central schemes
             </h1>
-            <p className="mt-2.5 max-w-2xl text-[14.5px] leading-6 text-ink-soft">
+            <p className="mt-2.5 max-w-2xl text-[16px] leading-7 text-ink-soft">
               Review benefits, eligibility checks, and required documents across
               multiple schemes at once. No personal answers are stored or sent
               in links.

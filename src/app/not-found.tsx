@@ -21,13 +21,10 @@ export default function NotFound() {
               </span>
             </div>
             <div className="px-5 py-10 sm:px-8 sm:py-12">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
-                Error 404 · File not found
-              </p>
-              <h1 className="mt-4 max-w-[16ch] font-display text-4xl font-semibold leading-[0.98] tracking-[-0.025em] sm:text-[3.2rem]">
+              <h1 className="max-w-[16ch] font-display text-4xl font-semibold leading-[0.98] tracking-[-0.025em] sm:text-[3.2rem]">
                 This page isn&apos;t in the file.
               </h1>
-              <p className="mt-4 max-w-md text-[13.5px] leading-[1.75] text-ink-soft">
+              <p className="mt-4 max-w-md text-[16px] leading-[1.7] text-ink-soft">
                 The link may be old, or the page may have moved. The benefits
                 check itself is still here - no appointment required.
               </p>
